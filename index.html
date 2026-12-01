@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robotics 100 — Células Robóticas</title>
+<meta name="description" content="Acesso aos sistemas das células robóticas da Cromo Azul e da Tremps.">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090d'/%3E%3Crect x='8' y='10' width='16' height='13' rx='3' fill='none' stroke='%2300f0ff' stroke-width='2'/%3E%3Ccircle cx='13' cy='16' r='1.6' fill='%2300f0ff'/%3E%3Ccircle cx='19' cy='16' r='1.6' fill='%2300f0ff'/%3E%3Cpath d='M16 6v4' stroke='%2300f0ff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#07090d; --txt:#e6ebf2; --mut:#8a97a8; --line:rgba(255,255,255,.08);
+    --cromo:#00f0ff; --cromo2:#ff2bd6; --tremps:#3d9eff; --tremps2:#00e5a0;
+  }
+  html,body{min-height:100%}
+  body{
+    background:var(--bg); color:var(--txt); font-family:'Inter',system-ui,sans-serif;
+    min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:40px 20px; -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 15% 0%, rgba(0,240,255,.07), transparent 60%),
+      radial-gradient(900px 500px at 85% 100%, rgba(61,158,255,.08), transparent 60%);
+  }
+  header{text-align:center; margin-bottom:40px}
+  .marca{display:inline-flex; align-items:center; gap:10px; font-family:'Montserrat',sans-serif; font-weight:900; font-size:15px; letter-spacing:.32em; text-transform:uppercase; color:var(--mut)}
+  .marca svg{width:22px;height:22px;stroke:var(--txt);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  h1{font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(28px,5vw,42px); letter-spacing:-.02em; line-height:1.1; margin-top:14px; text-wrap:balance}
+  header p{color:var(--mut); font-size:16px; margin-top:10px}
+
+  main{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; width:100%; max-width:860px}
+  .card{
+    position:relative; display:flex; flex-direction:column; gap:18px; min-height:260px; padding:30px 28px 26px;
+    border-radius:18px; text-decoration:none; color:inherit; overflow:hidden; isolation:isolate;
+    border:1px solid var(--line); background:#0c1016;
+    transition:transform .2s cubic-bezier(.2,.8,.2,1), border-color .2s ease, box-shadow .2s ease;
+  }
+  .card::before{content:""; position:absolute; inset:0; z-index:-1; opacity:.9; transition:opacity .2s ease}
+  .card:hover{transform:translateY(-3px)}
+  .card:active{transform:translateY(0) scale(.99)}
+  .card:focus-visible{outline:2px solid currentColor; outline-offset:4px}
+
+  /* Cromo Azul — neon ciano/magenta, como o site dela */
+  .cromo{color:var(--cromo)}
+  .cromo::before{background:
+    linear-gradient(rgba(0,240,255,.05) 1px, transparent 1px) 0 0/22px 22px,
+    linear-gradient(90deg, rgba(0,240,255,.05) 1px, transparent 1px) 0 0/22px 22px,
+    radial-gradient(400px 220px at 100% 0%, rgba(255,43,214,.16), transparent 70%),
+    linear-gradient(160deg, #081018, #0a0716)}
+  .cromo:hover{border-color:rgba(0,240,255,.6); box-shadow:0 0 0 1px rgba(0,240,255,.25), 0 18px 50px -18px rgba(0,240,255,.45)}
+  .cromo .nome{font-family:'Orbitron',sans-serif; font-weight:800; letter-spacing:.04em;
+    background:linear-gradient(135deg,var(--cromo),var(--cromo2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+
+  /* Tremps — escuro e sóbrio, como o site dela */
+  .tremps{color:var(--tremps)}
+  .tremps::before{background:
+    radial-gradient(400px 220px at 100% 0%, rgba(0,229,160,.12), transparent 70%),
+    linear-gradient(160deg, #0b1220, #080b0f)}
+  .tremps:hover{border-color:rgba(61,158,255,.6); box-shadow:0 0 0 1px rgba(61,158,255,.22), 0 18px 50px -18px rgba(61,158,255,.45)}
+  .tremps .nome{font-family:'Montserrat',sans-serif; font-weight:900; letter-spacing:-.01em; color:#fff}
+
+  .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;border:1px solid currentColor;background:rgba(255,255,255,.03)}
+  .ico svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .nome{font-size:clamp(26px,3.4vw,32px); line-height:1.1}
+  .info{color:var(--mut); font-size:14.5px; line-height:1.5}
+  .robos{font-variant-numeric:tabular-nums; color:var(--txt); font-weight:600}
+  .ir{margin-top:auto; display:flex; align-items:center; justify-content:space-between; font-weight:700; font-size:15px; color:currentColor;
+    padding-top:16px; border-top:1px solid var(--line)}
+  .ir svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+  .card:hover .ir svg{transform:translateX(4px)}
+
+  footer{margin-top:40px; color:var(--mut); font-size:13px; text-align:center}
+
+  @media (max-width:640px){
+    main{grid-template-columns:1fr; gap:16px}
+    .card{min-height:0; padding:24px 22px 22px}
+    header{margin-bottom:28px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .card,.card .ir svg{transition:none}
+    .card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="marca"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M2 13h3M19 13h3"/></svg>Robotics 100</div>
+    <h1>Células robóticas</h1>
+    <p>Escolha a fábrica</p>
+  </header>
+
+  <main>
+    <a class="card cromo" href="https://cw852mmkzr-rgb.github.io/cromo-azul-robos/">
+      <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13.5h.01M14.5 13.5h.01"/></svg></div>
+      <div>
+        <div class="nome">Cromo Azul</div>
+        <p class="info">Robôs <span class="robos">800 a 805</span> · meta diária, relatórios e manutenção</p>
+      </div>
+      <div class="ir">Entrar na Cromo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    </a>
+
+    <a class="card tremps" href="https://cw852mmkzr-rgb.github.io/celulas-roboticas/">
+      <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V10l4 3V9l4 3V6l4 3v11"/></svg></div>
+      <div>
+        <div class="nome">Tremps</div>
+        <p class="info">Robôs <span class="robos">600 a 611</span> · meta diária, equipes e manutenção</p>
+      </div>
+      <div class="ir">Entrar na Tremps <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    </a>
+  </main>
+
+  <footer>Cada fábrica pede a senha dela ao entrar.</footer>
+</body>
+</html>
